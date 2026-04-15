@@ -1,0 +1,39 @@
+claude_roots:
+  - ~/.claude
+  - ~/.claude-lee
+
+project_exclude: []
+
+secret_patterns:
+  - name: api_key
+    regex: '(?i)(api[_-]?key|access[_-]?key|secret[_-]?key|auth[_-]?token)["\s:=]+[A-Za-z0-9_\-]{16,}'
+  - name: bearer
+    regex: 'Bearer\s+[A-Za-z0-9_\-\.=]+'
+  - name: aws_access_key
+    regex: 'AKIA[0-9A-Z]{16}'
+  - name: aws_secret
+    regex: '(?i)aws[_\s-]?secret[_\s-]?access[_\s-]?key["\s:=]+[A-Za-z0-9/+=]{30,}'
+  - name: password
+    regex: '(?i)password["\s:=]+[^\s"]{4,}'
+  - name: private_key
+    regex: '-----BEGIN [A-Z ]*PRIVATE KEY-----[\s\S]*?-----END [A-Z ]*PRIVATE KEY-----'
+  - name: github_token
+    regex: 'gh[pousr]_[A-Za-z0-9]{36,}'
+
+stage_dir: .wiki-ops/stage
+manifest_file: .wiki-ops/manifest.json
+log_dir: .wiki-ops/logs
+
+target_lines_per_chunk: 2000
+max_chunk_tolerance: 1.2
+
+ingest_chunk_timeout_seconds: 1200
+ingest_chunk_pacing_seconds: 2
+
+# Skip jsonl sessions whose first user message is one of these slash commands.
+# Prevents re-ingesting the subprocess sessions that ingest_job itself spawns
+# (otherwise every run re-ingests the previous run's own meta-logs).
+meta_session_commands:
+  - ingest-chunk
+  - ingest
+  - weekly-resynth
