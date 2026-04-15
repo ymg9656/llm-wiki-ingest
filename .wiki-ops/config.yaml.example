@@ -1,9 +1,17 @@
+# Copy this file to `config.yaml` and adjust to your environment.
+# `config.yaml` is gitignored — only this .example is committed.
+
+# Where Claude Code stores session jsonl files.
+# Default install: `~/.claude`. Add more if you run multiple claude installs.
 claude_roots:
   - ~/.claude
-  - ~/.claude-lee
 
+# Project directory names to skip entirely (matches the decoded label,
+# e.g. `workspace-sandbox`). Empty list = ingest all projects.
 project_exclude: []
 
+# Regex patterns scrubbed from event text before staging.
+# Add your own if you keep secrets in code/comments.
 secret_patterns:
   - name: api_key
     regex: '(?i)(api[_-]?key|access[_-]?key|secret[_-]?key|auth[_-]?token)["\s:=]+[A-Za-z0-9_\-]{16,}'
@@ -20,13 +28,16 @@ secret_patterns:
   - name: github_token
     regex: 'gh[pousr]_[A-Za-z0-9]{36,}'
 
+# Runtime layout (relative to wiki root). Usually no need to change.
 stage_dir: .wiki-ops/stage
 manifest_file: .wiki-ops/manifest.json
 log_dir: .wiki-ops/logs
 
+# Chunking: each chunk targets ~N lines; a chunk may overshoot up to target*tolerance.
 target_lines_per_chunk: 2000
 max_chunk_tolerance: 1.2
 
+# Per-chunk /ingest-chunk subprocess limits.
 ingest_chunk_timeout_seconds: 1200
 ingest_chunk_pacing_seconds: 2
 

@@ -7,7 +7,7 @@ Schema (version 2):
   "config": { ... snapshot of relevant config ... },
   "cursors": {
     "<abs jsonl path>": {
-      "project": "workspace-slack",
+      "project": "my-project",
       "line_count_seen": 25,
       "mtime_seen": 1775800760.24,
       "sha256_at_seen": "...",
@@ -19,7 +19,7 @@ Schema (version 2):
     {
       "id": "chunk-YYYYMMDD-HHMMSS-NNNN",
       "created_at": "...",
-      "project": "workspace-slack",
+      "project": "my-project",
       "sources": [{"path": "...", "line_range": [start, end]}],
       "total_lines": 39,
       "event_count": 18,

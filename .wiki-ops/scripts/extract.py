@@ -141,7 +141,7 @@ def events_to_markdown(events: list[Event]) -> str:
 
 
 def decode_project_name(project_dir_name: str) -> str:
-    """Decode '-Users-lee9656-workspace-foo' → 'workspace-foo'.
+    """Decode '-Users-<user>-workspace-foo' → 'workspace-foo'.
 
     Claude Code encodes absolute paths by replacing '/' with '-'. The
     forward is lossy (a path containing '-' is ambiguous), so we keep
