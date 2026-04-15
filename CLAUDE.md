@@ -26,7 +26,7 @@ vault/
 ├── raw/          ← 불변(immutable) 원본 소스
 │   ├── decisions/    기술/아키텍처 결정 기록 (ADR 원본)
 │   ├── failures/     실패·사고·장애 상세
-│   ├── domain/       금융/규정/폐쇄망 등 도메인 원본
+│   ├── domain/       규정·제약·산업 지식 등 장기 불변 도메인 원본
 │   ├── patterns/     반복되는 판단 패턴
 │   ├── sessions/     Claude Code 세션 로그 등 원본 대화
 │   └── assets/       이미지, 스크린샷, 첨부
@@ -47,23 +47,23 @@ vault/
 - kebab-case 기본: `why-agent-teams-over-subagent.md`
 - 한글 허용 (Obsidian·macOS 모두 한글 wikilink 지원): `인증서버-구축.md`
 - 공백 → 하이픈, 특수문자 `[`, `]`, `(`, `)`, `:` 제거
-- 날짜가 필요하면 prefix: `2026-04-14-kong-vs-custom-gateway.md`
+- 날짜가 필요하면 prefix: `YYYY-MM-DD-postgres-vs-mongodb.md`
 
 ### Frontmatter (모든 wiki 파일)
 ```yaml
 ---
 title: 사람이 읽는 제목
 type: decision | failure | domain | pattern | session | entity | concept | anti-pattern | source
-tags: [kong, gateway, architecture]
-created: 2026-04-14
-updated: 2026-04-14
-sources: [[raw/decisions/2026-04-14-kong-vs-custom-gateway]]
+tags: [postgres, database, architecture]
+created: YYYY-MM-DD
+updated: YYYY-MM-DD
+sources: [[raw/decisions/YYYY-MM-DD-postgres-vs-mongodb]]
 status: draft | active | archived
 ---
 ```
 
 ### Cross-reference
-- Obsidian wikilink 사용: `[[notes/concepts/kong-api-gateway]]`
+- Obsidian wikilink 사용: `[[notes/concepts/postgres-database]]`
 - LLM은 ingest 시점에 관련 페이지를 찾아 양방향 링크를 추가한다.
 
 ## 4. Operations
@@ -98,14 +98,14 @@ status: draft | active | archived
 |---|---|---|
 | `decisions/` | "왜 A 대신 B를 택했는가" — 맥락/선택지/결정/이유/리스크 | `_template.md` |
 | `failures/` | 실패·사고·장애 — 타임라인/원인/영향/교훈 | `_template.md` |
-| `domain/` | 금융 규정, 폐쇄망 제약, 산업 지식 등 장기 불변 지식 | `_template.md` |
+| `domain/` | 규정, 조직 제약, 산업 지식 등 장기 불변 지식 | `_template.md` |
 | `patterns/` | "이 상황이면 이렇게 판단한다" — 반복되는 사고 패턴 | `_template.md` |
 | `sessions/` | Claude Code 세션 로그, 회의록, 대화 원본 | 원본 그대로 |
 
 ## 6. notes/ 카테고리별 지침
 
-- **entities/**: 고유명사 단위. 예: `kong-api-gateway.md`, `kingsman.md`, `electronic-financial-supervisory-regulations.md`
-- **concepts/**: 일반명사/개념. 예: `closed-network-constraint.md`, `agent-teams-pattern.md`
+- **entities/**: 고유명사 단위. 예: `postgres-database.md`, `my-service.md`, `gdpr-compliance.md`
+- **concepts/**: 일반명사/개념. 예: `eventual-consistency.md`, `agent-teams-pattern.md`
 - **decisions/**: `raw/decisions/`를 참조해 LLM이 합성한 ADR 요약. 여러 결정을 cross-ref.
 - **anti-patterns/**: `raw/failures/`에서 추출한 "이렇게 하지 마라" 패턴.
 - **sources/**: 개별 raw 파일 하나당 한 페이지 요약 + tag + wikilink.
